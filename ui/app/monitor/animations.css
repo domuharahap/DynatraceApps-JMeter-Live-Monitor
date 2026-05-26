@@ -1,0 +1,91 @@
+@keyframes bam-pulse-dot {
+  0%   { transform: scale(1);   opacity: 1;   }
+  70%  { transform: scale(2.6); opacity: 0;   }
+  100% { transform: scale(2.6); opacity: 0;   }
+}
+
+@keyframes bam-pulse-soft {
+  0%   { opacity: 0.55; }
+  50%  { opacity: 1;    }
+  100% { opacity: 0.55; }
+}
+
+@keyframes bam-flow-dash {
+  to { stroke-dashoffset: -32; }
+}
+
+@keyframes bam-flow-particle {
+  0%   { offset-distance: 0%;   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes bam-bar-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes bam-shimmer {
+  0%   { background-position: -200px 0; }
+  100% { background-position: 200px 0;  }
+}
+
+@keyframes bam-spark-draw {
+  from { stroke-dashoffset: 600; }
+  to   { stroke-dashoffset: 0;   }
+}
+
+@keyframes bam-tile-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+  50%      { box-shadow: 0 0 16px 2px var(--bam-glow, rgba(255,170,0,0.35)); }
+}
+
+.bam-live-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bam-dot-color, #36c46a);
+}
+.bam-live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--bam-dot-color, #36c46a);
+  animation: bam-pulse-dot 1.6s ease-out infinite;
+}
+
+.bam-flow-path {
+  stroke-dasharray: 6 6;
+  animation: bam-flow-dash 1.2s linear infinite;
+}
+
+.bam-flow-particle {
+  offset-rotate: 0deg;
+  animation: bam-flow-particle 2.4s linear infinite;
+}
+
+.bam-spark-line {
+  stroke-dasharray: 600;
+  animation: bam-spark-draw 1.4s ease-out both;
+}
+
+.bam-tile-degraded { --bam-glow: rgba(255,170,0,0.45); animation: bam-tile-glow 2.4s ease-in-out infinite; }
+.bam-tile-down     { --bam-glow: rgba(239,71,71,0.55);  animation: bam-tile-glow 1.8s ease-in-out infinite; }
+
+.bam-bar {
+  transform-origin: bottom center;
+  animation: bam-bar-grow 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.bam-soft-pulse { animation: bam-pulse-soft 2.2s ease-in-out infinite; }
+
+.bam-rotating-bg {
+  background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%);
+  background-size: 200px 100%;
+  background-repeat: no-repeat;
+  animation: bam-shimmer 2.8s linear infinite;
+}

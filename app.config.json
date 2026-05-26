@@ -1,0 +1,18 @@
+{
+  "$schema": "./.dt-app/app.config.schema.json",
+  "environmentUrl": "https://fno53055.apps.dynatrace.com/",
+  "app": {
+    "name": "JMeter Live Monitor",
+    "version": "0.0.9",
+    "description": "Animated business activity view of JMeter performance telemetry",
+    "id": "my.jmeter.live.monitor",
+    "scopes": [
+      { "name": "storage:bizevents:read", "comment": "JMeter test summary events" },
+      { "name": "storage:spans:read", "comment": "OneAgent spans captured during the test" },
+      { "name": "storage:metrics:read", "comment": "Host and process resource metrics" },
+      { "name": "storage:entities:read", "comment": "entityName() lookups for hosts and process groups" },
+      { "name": "storage:buckets:read", "comment": "bucket metadata" },
+      { "name": "storage:logs:read", "comment": "default template" }
+    ]
+  }
+}
