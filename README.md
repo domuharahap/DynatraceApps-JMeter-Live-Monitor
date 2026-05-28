@@ -6,45 +6,37 @@ It uses React in combination with TypeScript, to provide great developer experie
 
 ## Available Scripts
 
-In the project directory, you can run:
+After clone the project directory, you can run below command to start:
 
-### `npm run start`
+### `npm install`
 
-Runs the app in the development mode. A new browser window with your running app will be automatically opened.
+Runs `npm install` to download modules and libraries required for the app to run.
 
-Edit a component file in `ui` and save it. The page will reload when you make changes. You may also see any errors in the console.
+### `Update the app.config.json`
 
-### `npm run build`
+Specified the environment/Tenant ID in the `app.config.json`.
 
-Builds the app for production to the `dist` folder. It correctly bundles your app in production mode and optimizes the build for the best performance.
+```{
+  "$schema": "./.dt-app/app.config.schema.json",
+  "environmentUrl": "https:///<TENANT_ID>.apps.dynatrace.com/",
+  "app": {
+    "name": "JMeter Perf Test",
+    "version": "0.0.1",`
+    ...
+  ```
 
-### `npm run deploy`
+  update the EnvironmentURL TENANT_ID and version.
+  
+### `npx dt-app dev`
 
-Builds the app and deploys it to the specified environment in `app.config.json`.
+Builds the app and deploys as dev to test and see if all component and function are working`.
 
-### `npm run uninstall
+### `npm run deploy 2>&1 | tail -8`
 
-Uninstalls the app from the specified environment in `app.config.json`.
-
-### `npm run generate:function`
-
-Generates a new serverless function for your app in the `api` folder.
-
-### `npm run update`
-
-Updates @dynatrace-scoped packages to the latest version and applies automatic migrations.
-
-### `npm run info`
-
-Outputs the CLI and environment information.
-
-### `npm run help`
-
-Outputs help for the Dynatrace App Toolkit.
+Deploy the the apps into the tenant.
 
 ## Learn more
 
 You can find more information on how to use all the features of the new Dynatrace Platform in [Dynatrace Developer](https://dt-url.net/developers).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
-# DynatraceApps-JMeter-Live-Monitor
